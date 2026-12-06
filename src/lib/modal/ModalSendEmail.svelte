@@ -1,6 +1,5 @@
 <script lang="ts">
 	import Modal from './Modal.svelte';
-	import { onMount } from 'svelte';
 
 	let { isOpen = false, onClose }: { isOpen?: boolean; onClose(): void } = $props();
 

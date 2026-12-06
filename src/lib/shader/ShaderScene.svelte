@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { T, useTask, useThrelte } from '@threlte/core';
 	import { OrbitControls } from '@threlte/extras';
-	import { ShaderMaterial, Vector2, DoubleSide } from 'three';
+	import { ShaderMaterial, DoubleSide } from 'three';
 	import { browser } from '$app/environment';
 	import { shaderConfigWarpGrid } from '$lib/shader/shaders/shader-warpgrid';
 

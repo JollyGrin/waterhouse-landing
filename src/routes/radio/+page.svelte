@@ -53,8 +53,20 @@
 		</div>
 
 		<div class="mb-12 flex flex-wrap gap-4">
-			<a href={LINKS.twitch} target="_blank" rel="noopener" class="midi bg-amber inline-block px-8 py-3 text-2xl text-black" style="box-shadow: 4px 4px 0 black;">Follow on Twitch</a>
-			<a href={LINKS.youtube} target="_blank" rel="noopener" class="midi bg-primary inline-block px-8 py-3 text-2xl" style="box-shadow: 4px 4px 0 black;">Watch on YouTube</a>
+			<a
+				href={LINKS.twitch}
+				target="_blank"
+				rel="noopener"
+				class="midi bg-amber inline-block px-8 py-3 text-2xl text-black"
+				style="box-shadow: 4px 4px 0 black;">Follow on Twitch</a
+			>
+			<a
+				href={LINKS.youtube}
+				target="_blank"
+				rel="noopener"
+				class="midi bg-primary inline-block px-8 py-3 text-2xl"
+				style="box-shadow: 4px 4px 0 black;">Watch on YouTube</a
+			>
 		</div>
 
 		<section>
@@ -66,7 +78,9 @@
 				of their membership, so residents can broadcast to a global audience whenever they want.
 			</p>
 			<p class="mt-4 text-lg">
-				Want to stream your own show? <a href="/residency" class="hover:text-amber underline">Join the residency</a>
+				Want to stream your own show? <a href="/residency" class="hover:text-amber underline"
+					>Join the residency</a
+				>
 				or <a href="/studios" class="hover:text-amber underline">rent a studio</a>.
 			</p>
 		</section>

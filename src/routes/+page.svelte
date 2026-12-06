@@ -18,8 +18,6 @@
 	import SiteFooter from '$lib/SiteFooter.svelte';
 	import { graph, studioServiceSchema } from '$lib/seo/schema';
 	import { LINKS, SITE } from '$lib/site';
-	import GradientBanner from '$lib/GradientBanner.svelte';
-	import toast from 'svelte-french-toast';
 	import IconInstagram from '$lib/icon/IconInstagram.svelte';
 	import IconTwitch from '$lib/icon/IconTwitch.svelte';
 	import IconYoutube from '$lib/icon/IconYoutube.svelte';
@@ -57,8 +55,6 @@
 		| 'video' = $state(null);
 	const onClose = () => (isModalOpen = null);
 	const onOpenJoin = () => (isModalOpen = 'join');
-
-	const comingSoon = () => toast.success('Coming soon!');
 
 	// Hero screen swaps to a live Twitch player only when the backend explicitly
 	// reports the stream is on air. Fail-safe by construction: any error,
@@ -163,11 +159,11 @@
 	let showConfetti = $state(false);
 	let confettiConfig = $state({});
 	let confettiPosition = $state({ x: 0, y: 0 });
-	let confettiTimeout = null;
+	let confettiTimeout: ReturnType<typeof setTimeout> | null = null;
 
-	let selectedImage = $state(null);
+	let selectedImage = $state<string | null>(null);
 
-	function triggerConfetti(event) {
+	function triggerConfetti(event: MouseEvent) {
 		// Immediately stop any existing confetti
 		if (confettiTimeout) {
 			clearTimeout(confettiTimeout);
@@ -178,7 +174,7 @@
 		// Small delay to ensure component unmounts before remounting
 		setTimeout(() => {
 			// Get button position in pixels
-			const rect = event.target.getBoundingClientRect();
+			const rect = (event.target as HTMLElement).getBoundingClientRect();
 			confettiPosition = {
 				x: rect.left + rect.width / 2,
 				y: rect.top + rect.height / 2
@@ -232,7 +228,7 @@
 		}, 10);
 	}
 
-	function openImageModal(image) {
+	function openImageModal(image: string) {
 		selectedImage = image;
 	}
 
@@ -240,7 +236,7 @@
 		selectedImage = null;
 	}
 
-	function handleKeydown(event) {
+	function handleKeydown(event: KeyboardEvent) {
 		if (event.key === 'Escape' && selectedImage) {
 			closeImageModal();
 		}
@@ -413,7 +409,9 @@
 />
 
 {#snippet screen()}
-	<div class="lcd relative grid min-h-40 w-full place-items-center overflow-hidden rounded md:min-h-50">
+	<div
+		class="lcd relative grid min-h-40 w-full place-items-center overflow-hidden rounded md:min-h-50"
+	>
 		{#if lcd.kind === 'fallback'}
 			<video src="/screen.mp4" autoplay muted loop class="lcd-video relative z-0 h-50 object-cover"
 			></video>
@@ -422,8 +420,12 @@
 		{/if}
 		<div class="lcd-scanlines pointer-events-none absolute inset-0 z-10"></div>
 		{#if lcd.kind === 'fallback'}
-			<div class="lcd-hud pointer-events-none absolute inset-0 z-20 flex flex-col justify-between p-2 md:p-3">
-				<div class="lcd-row flex items-center justify-between text-[0.6rem] tracking-[0.18em] md:text-xs">
+			<div
+				class="lcd-hud pointer-events-none absolute inset-0 z-20 flex flex-col justify-between p-2 md:p-3"
+			>
+				<div
+					class="lcd-row flex items-center justify-between text-[0.6rem] tracking-[0.18em] md:text-xs"
+				>
 					<span class="flex items-center gap-1.5">
 						<span class="led-rec"></span>
 						<span>REC</span>
@@ -475,7 +477,7 @@
 	onOpenAtelier={() => (isModalOpen = 'offices')}
 />
 
-<header class="font-jersey text-secondary container relative z-10 mx-auto px-4 text-center">
+<header class="font-jersey text-secondary relative z-10 container mx-auto px-4 text-center">
 	<h1 class="hero-legible text-2xl leading-tight md:text-3xl">
 		Waterhouse Studios — music studio rental, events &amp; online radio in Amsterdam
 	</h1>
@@ -509,364 +511,361 @@
 	</button>
 </div>
 
-<div class="machine-cabinet font-jersey container relative mx-auto">
-<div
-	class="machine relative w-full overflow-hidden rounded-xl border-2 bg-slate-50"
->
-	<!-- Hardware corner rivets -->
-	<span class="rivet rivet-tl" aria-hidden="true"></span>
-	<span class="rivet rivet-tr" aria-hidden="true"></span>
-	<span class="rivet rivet-bl" aria-hidden="true"></span>
-	<span class="rivet rivet-br" aria-hidden="true"></span>
+<div class="machine-cabinet font-jersey relative container mx-auto">
+	<div class="machine relative w-full overflow-hidden rounded-xl border-2 bg-slate-50">
+		<!-- Hardware corner rivets -->
+		<span class="rivet rivet-tl" aria-hidden="true"></span>
+		<span class="rivet rivet-tr" aria-hidden="true"></span>
+		<span class="rivet rivet-bl" aria-hidden="true"></span>
+		<span class="rivet rivet-br" aria-hidden="true"></span>
 
-	<!-- Top brand strip (desktop only) -->
-	<div class="machine-strip strip-top hidden md:flex">
-		<div class="strip-cell strip-left">
-			<span class="led led-power" aria-hidden="true"></span>
-			<span>POWER</span>
+		<!-- Top brand strip (desktop only) -->
+		<div class="machine-strip strip-top hidden md:flex">
+			<div class="strip-cell strip-left">
+				<span class="led led-power" aria-hidden="true"></span>
+				<span>POWER</span>
+			</div>
+			<div class="strip-cell strip-center">
+				<span class="strip-brand">WATERHOUSE</span>
+				<span class="strip-sep">·</span>
+				<span>WH—08</span>
+				<span class="strip-sep">·</span>
+				<span>DRUM SAMPLER</span>
+				<span class="strip-sep">·</span>
+				<span>AMSTERDAM</span>
+			</div>
+			<div class="strip-cell strip-right">
+				<span>MIDI IN</span>
+				<span class="jack" aria-hidden="true"></span>
+				<span>OUT</span>
+				<span class="jack" aria-hidden="true"></span>
+			</div>
 		</div>
-		<div class="strip-cell strip-center">
-			<span class="strip-brand">WATERHOUSE</span>
-			<span class="strip-sep">·</span>
-			<span>WH—08</span>
-			<span class="strip-sep">·</span>
-			<span>DRUM SAMPLER</span>
-			<span class="strip-sep">·</span>
-			<span>AMSTERDAM</span>
-		</div>
-		<div class="strip-cell strip-right">
-			<span>MIDI IN</span>
-			<span class="jack" aria-hidden="true"></span>
-			<span>OUT</span>
-			<span class="jack" aria-hidden="true"></span>
-		</div>
-	</div>
 
-	<div class="ctrl-container p-3 text-xl md:min-h-[300px] md:p-3 xl:text-4xl">
-		<div class="buttons flex flex-col gap-2 md:hidden">
-			{@render mainButtons()}
-		</div>
-		<div class="screen flex flex-col gap-2" class:screen-live={live}>
-			{#if live}
-				<TwitchEmbed
-					channel={streamInfo?.channel}
-					title={streamInfo?.title}
-					viewers={streamInfo?.viewers}
-				/>
-			{:else}
-				{@render screen()}
-			{/if}
-			<div class="screen-buttons hidden h-full grid-cols-2 gap-2 md:grid md:text-4xl xl:text-7xl">
+		<div class="ctrl-container p-3 text-xl md:min-h-[300px] md:p-3 xl:text-4xl">
+			<div class="buttons flex flex-col gap-2 md:hidden">
 				{@render mainButtons()}
 			</div>
-		</div>
-		<div class="news grid place-items-center">
-			<!-- svelte-ignore a11y_no_static_element_interactions -->
-			<div
-				class="relative grid h-full w-full grid-cols-3 gap-2 md:w-full md:grid-cols-1 md:gap-0"
-			>
-				<a href={LINKS.instagram} aria-label="Instagram" class="h-full w-full">
-					<button class="grid h-full place-items-center rounded-xl" tabindex="-1">
-						<IconInstagram w={35} className="md:h-[50px] md:w-[50px]" />
-					</button>
-				</a>
-				<a href={LINKS.twitch} aria-label="Twitch" class="h-full w-full">
-					<button class="grid h-full place-items-center rounded-xl" tabindex="-1">
-						<IconTwitch w={35} class="md:h-[50px] md:w-[50px]" />
-					</button>
-				</a>
-				<a href={LINKS.youtube} aria-label="YouTube" class="h-full w-full">
-					<button class="grid h-full place-items-center rounded-xl" tabindex="-1">
-						<IconYoutube w={35} className="md:h-[50px] md:w-[50px]" />
-					</button>
-				</a>
+			<div class="screen flex flex-col gap-2" class:screen-live={live}>
+				{#if live}
+					<TwitchEmbed
+						channel={streamInfo?.channel}
+						title={streamInfo?.title}
+						viewers={streamInfo?.viewers}
+					/>
+				{:else}
+					{@render screen()}
+				{/if}
+				<div class="screen-buttons hidden h-full grid-cols-2 gap-2 md:grid md:text-4xl xl:text-7xl">
+					{@render mainButtons()}
+				</div>
 			</div>
-		</div>
-		<div class="slider">
-			<div class="slider-panel">
-				<div class="neve-fader" aria-label="NEVE 1073 channel fader">
-					<span class="fader-marque">1073</span>
-					<div class="fader-body">
-						<div class="fader-scale">
-							<span class="major">+10</span>
-							<span></span>
-							<span class="major">+5</span>
-							<span></span>
-							<span class="major">0</span>
-							<span></span>
-							<span class="major">−5</span>
-							<span></span>
-							<span class="major">−10</span>
-							<span></span>
-							<span class="major">−20</span>
-							<span></span>
-							<span class="major">−∞</span>
-						</div>
-						<div class="fader-track" bind:this={faderTrackEl}>
-							<div class="fader-slot"></div>
-							<div
-								class="fader-cap"
-								class:dragging={isDraggingFader}
-								style="bottom: calc({faderValue}% - {(faderValue * 0.32).toFixed(2)}px);"
-								onmousedown={startFaderDrag}
-								onwheel={faderWheel}
-								ondblclick={resetFader}
-								onkeydown={faderKeydown}
-								role="slider"
-								tabindex="0"
-								aria-label="Channel level"
-								aria-valuemin={0}
-								aria-valuemax={100}
-								aria-valuenow={Math.round(faderValue)}
-							>
-								<span class="ridge"></span>
-								<span class="ridge"></span>
-								<span class="ridge"></span>
-								<span class="ridge"></span>
-								<span class="ridge"></span>
+			<div class="news grid place-items-center">
+				<div
+					class="relative grid h-full w-full grid-cols-3 gap-2 md:w-full md:grid-cols-1 md:gap-0"
+				>
+					<a href={LINKS.instagram} aria-label="Instagram" class="h-full w-full">
+						<button class="grid h-full place-items-center rounded-xl" tabindex="-1">
+							<IconInstagram w={35} className="md:h-[50px] md:w-[50px]" />
+						</button>
+					</a>
+					<a href={LINKS.twitch} aria-label="Twitch" class="h-full w-full">
+						<button class="grid h-full place-items-center rounded-xl" tabindex="-1">
+							<IconTwitch w={35} class="md:h-[50px] md:w-[50px]" />
+						</button>
+					</a>
+					<a href={LINKS.youtube} aria-label="YouTube" class="h-full w-full">
+						<button class="grid h-full place-items-center rounded-xl" tabindex="-1">
+							<IconYoutube w={35} className="md:h-[50px] md:w-[50px]" />
+						</button>
+					</a>
+				</div>
+			</div>
+			<div class="slider">
+				<div class="slider-panel">
+					<div class="neve-fader" aria-label="NEVE 1073 channel fader">
+						<span class="fader-marque">1073</span>
+						<div class="fader-body">
+							<div class="fader-scale">
+								<span class="major">+10</span>
+								<span></span>
+								<span class="major">+5</span>
+								<span></span>
+								<span class="major">0</span>
+								<span></span>
+								<span class="major">−5</span>
+								<span></span>
+								<span class="major">−10</span>
+								<span></span>
+								<span class="major">−20</span>
+								<span></span>
+								<span class="major">−∞</span>
+							</div>
+							<div class="fader-track" bind:this={faderTrackEl}>
+								<div class="fader-slot"></div>
+								<div
+									class="fader-cap"
+									class:dragging={isDraggingFader}
+									style="bottom: calc({faderValue}% - {(faderValue * 0.32).toFixed(2)}px);"
+									onmousedown={startFaderDrag}
+									onwheel={faderWheel}
+									ondblclick={resetFader}
+									onkeydown={faderKeydown}
+									role="slider"
+									tabindex="0"
+									aria-label="Channel level"
+									aria-valuemin={0}
+									aria-valuemax={100}
+									aria-valuenow={Math.round(faderValue)}
+								>
+									<span class="ridge"></span>
+									<span class="ridge"></span>
+									<span class="ridge"></span>
+									<span class="ridge"></span>
+									<span class="ridge"></span>
+								</div>
 							</div>
 						</div>
+						<span class="fader-label">LVL</span>
+						<span class="fader-value" class:active={isDraggingFader}>{faderDb} dB</span>
 					</div>
-					<span class="fader-label">LVL</span>
-					<span class="fader-value" class:active={isDraggingFader}>{faderDb} dB</span>
 				</div>
 			</div>
-		</div>
-		<div class="location">
-			<a href="https://maps.app.goo.gl/nkE2XhCBkjkw9suY6" target="_blank">
-				<button class="grid place-items-center rounded-lg">
-					<span class="micro-label">LOC</span>
-					<IconLocation width="60%" height="60%" />
+			<div class="location">
+				<a href="https://maps.app.goo.gl/nkE2XhCBkjkw9suY6" target="_blank">
+					<button class="grid place-items-center rounded-lg">
+						<span class="micro-label">LOC</span>
+						<IconLocation width="60%" height="60%" />
+					</button>
+				</a>
+			</div>
+			<div class="contact">
+				<button class="grid place-items-center rounded-lg" onclick={() => (isModalOpen = 'join')}>
+					<span class="micro-label">MSG</span>
+					<IconEmail width="60%" height="60%" />
 				</button>
-			</a>
-		</div>
-		<div class="contact">
-			<button class="grid place-items-center rounded-lg" onclick={() => (isModalOpen = 'join')}>
-				<span class="micro-label">MSG</span>
-				<IconEmail width="60%" height="60%" />
-			</button>
-		</div>
-		<div class="rec hidden place-items-center md:grid">
-			<a
-				href="https://hours.waterhousestudios.nl"
-				target="_blank"
-				rel="noopener noreferrer"
-				class="grid h-full w-full place-items-center"
-			>
-				<button class="round-btn rounded-full">
-					<span class="round-led round-led-amber" aria-hidden="true"></span>
-					loop
-					<span class="round-sub">/ 8 BAR</span>
-				</button>
-			</a>
-		</div>
-		<div class="play hidden md:grid">
-			<button class="round-btn rounded-full" onclick={() => (isModalOpen = 'video')}>
-				<span class="round-led round-led-rec" aria-hidden="true"></span>
-				play
-				<span class="round-sub">▶ DEMO</span>
-			</button>
-		</div>
-		<div class="volume hidden place-items-center md:grid">
-			<div class="knob-wrap">
-				<div class="knob-ticks" aria-hidden="true">
-					<span class="tick" style="--i: 0"></span>
-					<span class="tick" style="--i: 1"></span>
-					<span class="tick" style="--i: 2"></span>
-					<span class="tick" style="--i: 3"></span>
-					<span class="tick tick-major" style="--i: 4"></span>
-					<span class="tick" style="--i: 5"></span>
-					<span class="tick" style="--i: 6"></span>
-					<span class="tick" style="--i: 7"></span>
-					<span class="tick" style="--i: 8"></span>
-					<span class="tick" style="--i: 9"></span>
-					<span class="tick" style="--i: 10"></span>
-				</div>
-				<div
-					class="knob relative h-20 w-20 rounded-full border-2 bg-white shadow-[2px_2px_0_black]"
-					class:dragging={isDraggingKnob}
-					style="transform: rotate({knobAngle}deg);"
-					onmousedown={startKnobDrag}
-					onwheel={knobWheel}
-					ondblclick={resetKnob}
-					onkeydown={knobKeydown}
-					role="slider"
-					tabindex="0"
-					aria-label="Gain"
-					aria-valuemin={-135}
-					aria-valuemax={135}
-					aria-valuenow={Math.round(knobAngle)}
+			</div>
+			<div class="rec hidden place-items-center md:grid">
+				<a
+					href="https://hours.waterhousestudios.nl"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="grid h-full w-full place-items-center"
 				>
-					<div class="absolute left-[49%] h-10 w-1 rounded-b-full border-l-4"></div>
+					<button class="round-btn rounded-full">
+						<span class="round-led round-led-amber" aria-hidden="true"></span>
+						loop
+						<span class="round-sub">/ 8 BAR</span>
+					</button>
+				</a>
+			</div>
+			<div class="play hidden md:grid">
+				<button class="round-btn rounded-full" onclick={() => (isModalOpen = 'video')}>
+					<span class="round-led round-led-rec" aria-hidden="true"></span>
+					play
+					<span class="round-sub">▶ DEMO</span>
+				</button>
+			</div>
+			<div class="volume hidden place-items-center md:grid">
+				<div class="knob-wrap">
+					<div class="knob-ticks" aria-hidden="true">
+						<span class="tick" style="--i: 0"></span>
+						<span class="tick" style="--i: 1"></span>
+						<span class="tick" style="--i: 2"></span>
+						<span class="tick" style="--i: 3"></span>
+						<span class="tick tick-major" style="--i: 4"></span>
+						<span class="tick" style="--i: 5"></span>
+						<span class="tick" style="--i: 6"></span>
+						<span class="tick" style="--i: 7"></span>
+						<span class="tick" style="--i: 8"></span>
+						<span class="tick" style="--i: 9"></span>
+						<span class="tick" style="--i: 10"></span>
+					</div>
+					<div
+						class="knob relative h-20 w-20 rounded-full border-2 bg-white shadow-[2px_2px_0_black]"
+						class:dragging={isDraggingKnob}
+						style="transform: rotate({knobAngle}deg);"
+						onmousedown={startKnobDrag}
+						onwheel={knobWheel}
+						ondblclick={resetKnob}
+						onkeydown={knobKeydown}
+						role="slider"
+						tabindex="0"
+						aria-label="Gain"
+						aria-valuemin={-135}
+						aria-valuemax={135}
+						aria-valuenow={Math.round(knobAngle)}
+					>
+						<div class="absolute left-[49%] h-10 w-1 rounded-b-full border-l-4"></div>
+					</div>
+					<span class="knob-label">GAIN</span>
+					<span class="knob-value" class:active={isDraggingKnob}>{knobDb} dB</span>
 				</div>
-				<span class="knob-label">GAIN</span>
-				<span class="knob-value" class:active={isDraggingKnob}>{knobDb} dB</span>
+			</div>
+			<div class="social-1">
+				<button class="rounded-lg" onclick={() => (isModalOpen = 'services')}>
+					<span class="micro-label">FX A</span>
+					services
+				</button>
+			</div>
+			<div class="social-2">
+				<button class="rounded-lg" onclick={() => (isModalOpen = 'opportunities')}>
+					<span class="micro-label">FX B</span>
+					benefits
+				</button>
+			</div>
+			<div class="social-3">
+				<button class="rounded-lg" onclick={() => (isModalOpen = 'stream')}>
+					<span class="micro-label micro-label-live">
+						<span class="dot-live" aria-hidden="true"></span>
+						LIVE
+					</span>
+					stream
+				</button>
+			</div>
+			<div class="special hidden md:grid">
+				<button class="rounded-lg" onclick={triggerConfetti}>
+					<span class="micro-label">FX</span>
+					special
+				</button>
+			</div>
+			<div class="sample hidden md:grid">
+				<button class="rounded-lg" onclick={playSample}>
+					<span class="micro-label">02</span>
+					sample
+				</button>
+			</div>
+			<div class="drum hidden md:grid">
+				<button class="rounded-lg" onclick={playDrum}>
+					<span class="micro-label">01</span>
+					drum
+				</button>
+			</div>
+			<div class="speaker">
+				<SpeakerGrate />
 			</div>
 		</div>
-		<div class="social-1">
-			<button class="rounded-lg" onclick={() => (isModalOpen = 'services')}>
-				<span class="micro-label">FX A</span>
-				services
-			</button>
-		</div>
-		<div class="social-2">
-			<button class="rounded-lg" onclick={() => (isModalOpen = 'opportunities')}>
-				<span class="micro-label">FX B</span>
-				benefits
-			</button>
-		</div>
-		<div class="social-3">
-			<button class="rounded-lg" onclick={() => (isModalOpen = 'stream')}>
-				<span class="micro-label micro-label-live">
-					<span class="dot-live" aria-hidden="true"></span>
-					LIVE
-				</span>
-				stream
-			</button>
-		</div>
-		<div class="special hidden md:grid">
-			<button class="rounded-lg" onclick={triggerConfetti}>
-				<span class="micro-label">FX</span>
-				special
-			</button>
-		</div>
-		<div class="sample hidden md:grid">
-			<button class="rounded-lg" onclick={playSample}>
-				<span class="micro-label">02</span>
-				sample
-			</button>
-		</div>
-		<div class="drum hidden md:grid">
-			<button class="rounded-lg" onclick={playDrum}>
-				<span class="micro-label">01</span>
-				drum
-			</button>
-		</div>
-		<div class="speaker">
-			<SpeakerGrate />
+
+		<!-- Bottom serial strip (desktop only) -->
+		<div class="machine-strip strip-bottom hidden md:flex">
+			<span>SERIAL 24·09·NL</span>
+			<span class="strip-sep">—</span>
+			<span>MADE IN AMSTERDAM</span>
+			<span class="strip-sep">—</span>
+			<span>24·BIT · 96·kHz</span>
+			<span class="strip-sep">—</span>
+			<span>© WATERHOUSE STUDIOS</span>
 		</div>
 	</div>
 
-	<!-- Bottom serial strip (desktop only) -->
-	<div class="machine-strip strip-bottom hidden md:flex">
-		<span>SERIAL 24·09·NL</span>
-		<span class="strip-sep">—</span>
-		<span>MADE IN AMSTERDAM</span>
-		<span class="strip-sep">—</span>
-		<span>24·BIT · 96·kHz</span>
-		<span class="strip-sep">—</span>
-		<span>© WATERHOUSE STUDIOS</span>
-	</div>
-</div>
+	<!-- Audio cables draping over the top -->
+	<svg
+		class="cables-svg pointer-events-none hidden md:block"
+		viewBox="0 -1500 1200 1740"
+		preserveAspectRatio="xMidYMax meet"
+		aria-hidden="true"
+	>
+		<defs>
+			<filter id="cable-shadow" x="-10%" y="-10%" width="120%" height="120%">
+				<feDropShadow dx="3" dy="4" stdDeviation="3" flood-opacity="0.35" />
+			</filter>
+		</defs>
 
-<!-- Audio cables draping over the top -->
-<svg
-	class="cables-svg pointer-events-none hidden md:block"
-	viewBox="0 -1500 1200 1740"
-	preserveAspectRatio="xMidYMax meet"
-	aria-hidden="true"
->
-	<defs>
-		<filter id="cable-shadow" x="-10%" y="-10%" width="120%" height="120%">
-			<feDropShadow dx="3" dy="4" stdDeviation="3" flood-opacity="0.35" />
-		</filter>
-	</defs>
+		<!-- Cable 1: black 1/4" instrument -->
+		<g filter="url(#cable-shadow)">
+			<rect x="192" y="230" width="14" height="14" rx="2.5" fill="#0a0a0a" />
+			<path
+				d="M 199 232 C 199 170 130 90 90 0 C 70 -130 40 -260 20 -400 C 0 -700 -10 -1100 -20 -1500"
+				stroke="#1a1a1a"
+				stroke-width="11"
+				fill="none"
+				stroke-linecap="round"
+			/>
+			<path
+				d="M 199 232 C 199 170 130 90 90 0 C 70 -130 40 -260 20 -400 C 0 -700 -10 -1100 -20 -1500"
+				stroke="#3c3c3c"
+				stroke-width="4"
+				fill="none"
+				stroke-linecap="round"
+			/>
+		</g>
 
-	<!-- Cable 1: black 1/4" instrument -->
-	<g filter="url(#cable-shadow)">
-		<rect x="192" y="230" width="14" height="14" rx="2.5" fill="#0a0a0a" />
-		<path
-			d="M 199 232 C 199 170 130 90 90 0 C 70 -130 40 -260 20 -400 C 0 -700 -10 -1100 -20 -1500"
-			stroke="#1a1a1a"
-			stroke-width="11"
-			fill="none"
-			stroke-linecap="round"
-		/>
-		<path
-			d="M 199 232 C 199 170 130 90 90 0 C 70 -130 40 -260 20 -400 C 0 -700 -10 -1100 -20 -1500"
-			stroke="#3c3c3c"
-			stroke-width="4"
-			fill="none"
-			stroke-linecap="round"
-		/>
-	</g>
+		<!-- Cable 2: red XLR -->
+		<g filter="url(#cable-shadow)">
+			<rect x="370" y="230" width="16" height="14" rx="2.5" fill="#0a0a0a" />
+			<path
+				d="M 378 232 C 378 160 350 75 320 0 C 290 -130 240 -270 210 -400 C 190 -700 180 -1100 175 -1500"
+				stroke="#921818"
+				stroke-width="13"
+				fill="none"
+				stroke-linecap="round"
+			/>
+			<path
+				d="M 378 232 C 378 160 350 75 320 0 C 290 -130 240 -270 210 -400 C 190 -700 180 -1100 175 -1500"
+				stroke="#e23a3a"
+				stroke-width="6"
+				fill="none"
+				stroke-linecap="round"
+			/>
+		</g>
 
-	<!-- Cable 2: red XLR -->
-	<g filter="url(#cable-shadow)">
-		<rect x="370" y="230" width="16" height="14" rx="2.5" fill="#0a0a0a" />
-		<path
-			d="M 378 232 C 378 160 350 75 320 0 C 290 -130 240 -270 210 -400 C 190 -700 180 -1100 175 -1500"
-			stroke="#921818"
-			stroke-width="13"
-			fill="none"
-			stroke-linecap="round"
-		/>
-		<path
-			d="M 378 232 C 378 160 350 75 320 0 C 290 -130 240 -270 210 -400 C 190 -700 180 -1100 175 -1500"
-			stroke="#e23a3a"
-			stroke-width="6"
-			fill="none"
-			stroke-linecap="round"
-		/>
-	</g>
+		<!-- Cable 3: yellow RCA -->
+		<g filter="url(#cable-shadow)">
+			<rect x="554" y="230" width="12" height="14" rx="2.5" fill="#0a0a0a" />
+			<path
+				d="M 560 232 C 560 155 580 75 605 0 C 625 -130 670 -270 700 -400 C 720 -700 730 -1100 735 -1500"
+				stroke="#9a6a08"
+				stroke-width="9"
+				fill="none"
+				stroke-linecap="round"
+			/>
+			<path
+				d="M 560 232 C 560 155 580 75 605 0 C 625 -130 670 -270 700 -400 C 720 -700 730 -1100 735 -1500"
+				stroke="#f0c828"
+				stroke-width="4"
+				fill="none"
+				stroke-linecap="round"
+			/>
+		</g>
 
-	<!-- Cable 3: yellow RCA -->
-	<g filter="url(#cable-shadow)">
-		<rect x="554" y="230" width="12" height="14" rx="2.5" fill="#0a0a0a" />
-		<path
-			d="M 560 232 C 560 155 580 75 605 0 C 625 -130 670 -270 700 -400 C 720 -700 730 -1100 735 -1500"
-			stroke="#9a6a08"
-			stroke-width="9"
-			fill="none"
-			stroke-linecap="round"
-		/>
-		<path
-			d="M 560 232 C 560 155 580 75 605 0 C 625 -130 670 -270 700 -400 C 720 -700 730 -1100 735 -1500"
-			stroke="#f0c828"
-			stroke-width="4"
-			fill="none"
-			stroke-linecap="round"
-		/>
-	</g>
+		<!-- Cable 4: blue XLR -->
+		<g filter="url(#cable-shadow)">
+			<rect x="740" y="230" width="16" height="14" rx="2.5" fill="#0a0a0a" />
+			<path
+				d="M 748 232 C 748 160 820 75 890 0 C 950 -130 1030 -270 1080 -400 C 1110 -700 1120 -1100 1125 -1500"
+				stroke="#143f78"
+				stroke-width="13"
+				fill="none"
+				stroke-linecap="round"
+			/>
+			<path
+				d="M 748 232 C 748 160 820 75 890 0 C 950 -130 1030 -270 1080 -400 C 1110 -700 1120 -1100 1125 -1500"
+				stroke="#3a8ad8"
+				stroke-width="6"
+				fill="none"
+				stroke-linecap="round"
+			/>
+		</g>
 
-	<!-- Cable 4: blue XLR -->
-	<g filter="url(#cable-shadow)">
-		<rect x="740" y="230" width="16" height="14" rx="2.5" fill="#0a0a0a" />
-		<path
-			d="M 748 232 C 748 160 820 75 890 0 C 950 -130 1030 -270 1080 -400 C 1110 -700 1120 -1100 1125 -1500"
-			stroke="#143f78"
-			stroke-width="13"
-			fill="none"
-			stroke-linecap="round"
-		/>
-		<path
-			d="M 748 232 C 748 160 820 75 890 0 C 950 -130 1030 -270 1080 -400 C 1110 -700 1120 -1100 1125 -1500"
-			stroke="#3a8ad8"
-			stroke-width="6"
-			fill="none"
-			stroke-linecap="round"
-		/>
-	</g>
-
-	<!-- Cable 5: black short coiled -->
-	<g filter="url(#cable-shadow)">
-		<rect x="945" y="230" width="14" height="14" rx="2.5" fill="#0a0a0a" />
-		<path
-			d="M 952 232 C 952 160 1010 80 1090 0 C 1130 -130 1170 -270 1180 -400 C 1200 -700 1210 -1100 1215 -1500"
-			stroke="#1a1a1a"
-			stroke-width="11"
-			fill="none"
-			stroke-linecap="round"
-		/>
-		<path
-			d="M 952 232 C 952 160 1010 80 1090 0 C 1130 -130 1170 -270 1180 -400 C 1200 -700 1210 -1100 1215 -1500"
-			stroke="#3c3c3c"
-			stroke-width="4"
-			fill="none"
-			stroke-linecap="round"
-		/>
-	</g>
-</svg>
+		<!-- Cable 5: black short coiled -->
+		<g filter="url(#cable-shadow)">
+			<rect x="945" y="230" width="14" height="14" rx="2.5" fill="#0a0a0a" />
+			<path
+				d="M 952 232 C 952 160 1010 80 1090 0 C 1130 -130 1170 -270 1180 -400 C 1200 -700 1210 -1100 1215 -1500"
+				stroke="#1a1a1a"
+				stroke-width="11"
+				fill="none"
+				stroke-linecap="round"
+			/>
+			<path
+				d="M 952 232 C 952 160 1010 80 1090 0 C 1130 -130 1170 -270 1180 -400 C 1200 -700 1210 -1100 1215 -1500"
+				stroke="#3c3c3c"
+				stroke-width="4"
+				fill="none"
+				stroke-linecap="round"
+			/>
+		</g>
+	</svg>
 </div>
 
 <UpcomingRadio />
@@ -909,7 +908,7 @@
 <div class="gallery-section font-jersey mt-8 bg-black px-3 py-4 text-slate-100">
 	<h2 class="sr-only">Inside Waterhouse Studios</h2>
 	<div class="masonry-grid">
-		{#each galleryImages as image, i}
+		{#each galleryImages as image}
 			<div class="masonry-item">
 				<img
 					src="/gallery/{image}"
@@ -1020,11 +1019,7 @@
 		position: absolute;
 		inset: -6px;
 		pointer-events: none;
-		background: radial-gradient(
-			ellipse at top,
-			rgba(0, 0, 0, 0.03) 0%,
-			transparent 60%
-		);
+		background: radial-gradient(ellipse at top, rgba(0, 0, 0, 0.03) 0%, transparent 60%);
 		z-index: 0;
 	}
 
@@ -1034,8 +1029,7 @@
 		width: 9px;
 		height: 9px;
 		border-radius: 50%;
-		background:
-			radial-gradient(circle at 35% 30%, #888 0%, #3a3a3a 50%, #181818 100%);
+		background: radial-gradient(circle at 35% 30%, #888 0%, #3a3a3a 50%, #181818 100%);
 		box-shadow:
 			0 1px 1px rgba(255, 255, 255, 0.7),
 			inset 0 -1px 1px rgba(0, 0, 0, 0.6),
@@ -1047,7 +1041,12 @@
 		position: absolute;
 		inset: 2.5px;
 		border-radius: 50%;
-		background: linear-gradient(135deg, transparent 35%, rgba(255, 255, 255, 0.18) 50%, transparent 65%);
+		background: linear-gradient(
+			135deg,
+			transparent 35%,
+			rgba(255, 255, 255, 0.18) 50%,
+			transparent 65%
+		);
 	}
 	.rivet-tl {
 		top: 7px;
@@ -1150,8 +1149,7 @@
 
 	/* LCD treatment */
 	.lcd {
-		background:
-			radial-gradient(ellipse at center, #11161d 0%, #060809 100%);
+		background: radial-gradient(ellipse at center, #11161d 0%, #060809 100%);
 		border: 1.5px solid #000;
 		box-shadow:
 			inset 0 0 0 1px rgba(255, 154, 60, 0.05),
@@ -1365,7 +1363,9 @@
 		cursor: grab;
 		user-select: none;
 		touch-action: none;
-		transition: transform 0.06s ease-out, box-shadow 0.18s ease;
+		transition:
+			transform 0.06s ease-out,
+			box-shadow 0.18s ease;
 		will-change: transform;
 	}
 	.knob:hover {
@@ -1562,7 +1562,9 @@
 		cursor: grab;
 		user-select: none;
 		touch-action: none;
-		transition: bottom 0.05s linear, box-shadow 0.18s ease;
+		transition:
+			bottom 0.05s linear,
+			box-shadow 0.18s ease;
 		will-change: bottom;
 	}
 	.fader-cap:hover {

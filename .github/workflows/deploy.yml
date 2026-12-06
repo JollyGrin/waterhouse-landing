@@ -11,22 +11,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # Install Bun
-      - name: Install Bun
-        run: |
-          curl -fsSL https://bun.sh/install | bash
-          export PATH="$HOME/.bun/bin:$PATH"
-          echo "PATH=$HOME/.bun/bin:$PATH" >> $GITHUB_ENV
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.2.2 # keep in sync with ci.yml
 
       - name: Install dependencies
         run: bun install
-        env:
-          PATH: ${{ env.PATH }}
 
       - name: Build
         env:
           PUBLIC_BASE_PATH: '/svelte-aframe'
-          PATH: ${{ env.PATH }}
         run: |
           bun run build
 

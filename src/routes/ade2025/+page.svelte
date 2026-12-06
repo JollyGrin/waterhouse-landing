@@ -93,7 +93,7 @@
 	</header>
 
 	<main>
-		{#each Object.entries(eventsByDate) as [dateString, events]}
+		{#each Object.entries(eventsByDate) as [, events]}
 			<section class="day-section">
 				<h2 class="date-header">{formatDate(events[0].date)}</h2>
 

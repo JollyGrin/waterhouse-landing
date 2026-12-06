@@ -1,0 +1,48 @@
+name: CI
+
+# Lint, type-check and build on every PR and on main. Never deploys
+# (deploy.yml owns GitHub Pages). Mark the `check` job as a required status.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.2.2 # same as local dev; keep in sync with deploy.yml
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Lint
+        run: bun run lint
+
+      - name: Type-check
+        run: bun run check
+
+      - name: Build
+        env:
+          PUBLIC_BASE_PATH: '/svelte-aframe'
+        run: bun run build

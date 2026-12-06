@@ -1,7 +1,6 @@
 <script lang="ts">
 	import ModalSendEmail from '$lib/modal/ModalSendEmail.svelte';
 	import Seo from '$lib/seo/Seo.svelte';
-	import { onMount } from 'svelte';
 
 	let isModalOpen = $state(true);
 
@@ -57,4 +56,3 @@
 		transform: translate(2px, 2px);
 	}
 </style>
-

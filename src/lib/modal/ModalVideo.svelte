@@ -27,10 +27,10 @@
 		in:fade={{ duration: 200 }}
 		out:fade={{ duration: 150 }}
 	>
-		<div class="relative flex items-center justify-center h-full">
+		<div class="relative flex h-full items-center justify-center">
 			<button
 				aria-label="close video"
-				class="absolute top-4 right-4 text-white hover:text-gray-300 transition-colors z-10"
+				class="absolute top-4 right-4 z-10 text-white transition-colors hover:text-gray-300"
 				onclick={onClose}
 			>
 				<svg
@@ -55,7 +55,7 @@
 					allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
 					allowfullscreen
 					referrerpolicy="strict-origin-when-cross-origin"
-					class="rounded-lg shadow-2xl aspect-[9/16] h-[90vh] max-h-[90vh] max-w-full"
+					class="aspect-[9/16] h-[90vh] max-h-[90vh] max-w-full rounded-lg shadow-2xl"
 					onclick={(e) => e.stopPropagation()}
 				></iframe>
 			{:else}
@@ -63,7 +63,7 @@
 					src={videoSrc}
 					controls
 					autoplay
-					class="rounded-lg shadow-2xl max-h-[90vh] max-w-full object-contain"
+					class="max-h-[90vh] max-w-full rounded-lg object-contain shadow-2xl"
 					onclick={(e) => e.stopPropagation()}
 				>
 					<track kind="captions" />
@@ -73,4 +73,3 @@
 		</div>
 	</div>
 {/if}
-

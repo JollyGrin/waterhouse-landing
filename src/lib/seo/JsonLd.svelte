@@ -6,5 +6,6 @@
 </script>
 
 <svelte:head>
+	<!-- eslint-disable-next-line svelte/no-at-html-tags, no-useless-escape -- trusted JSON.stringify output, < escaped above -->
 	{@html `<script type="application/ld+json">${json}<\/script>`}
 </svelte:head>

@@ -1,11 +1,12 @@
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import { fade, scale } from 'svelte/transition';
 	let {
 		isOpen = false,
 		onClose,
 		title = '',
 		children
-	}: { isOpen?: boolean; onClose(): void; children?: any; title?: string } = $props();
+	}: { isOpen?: boolean; onClose(): void; children?: Snippet; title?: string } = $props();
 </script>
 
 {#snippet closeXButton()}
@@ -56,7 +57,7 @@
 				{@render closeXButton()}
 			</div>
 
-			{@render children()}
+			{@render children?.()}
 		</div>
 	</div>
 {/if}

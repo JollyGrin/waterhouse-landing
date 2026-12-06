@@ -52,10 +52,9 @@
 		</div>
 	</div>
 
-	<div
-		class="border-t border-white/10 px-4 py-4 text-center text-xs opacity-50"
-	>
-		© {year} {SITE.name} · Made in Amsterdam ·
+	<div class="border-t border-white/10 px-4 py-4 text-center text-xs opacity-50">
+		© {year}
+		{SITE.name} · Made in Amsterdam ·
 		<a href="/privacy" class="hover:text-amber underline">Privacy</a> ·
 		<a href="/terms" class="hover:text-amber underline">Terms</a>
 	</div>

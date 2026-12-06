@@ -15,6 +15,14 @@ export default ts.config(
 	prettier,
 	...svelte.configs['flat/prettier'],
 	{
+		// Svelte compiler *warnings* (a11y hints, unused CSS) are reported by
+		// `bun run check` (svelte-check) without failing it; only compile
+		// *errors* fail lint.
+		rules: {
+			'svelte/valid-compile': ['error', { ignoreWarnings: true }]
+		}
+	},
+	{
 		languageOptions: {
 			globals: {
 				...globals.browser,

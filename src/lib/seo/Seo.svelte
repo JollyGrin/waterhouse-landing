@@ -20,9 +20,7 @@
 	} = $props();
 
 	// Full title: brand suffix on every page except where already present.
-	const fullTitle = $derived(
-		title.includes(SITE.name) ? title : `${title} | ${SITE.name}`
-	);
+	const fullTitle = $derived(title.includes(SITE.name) ? title : `${title} | ${SITE.name}`);
 	const canonical = $derived(`${SITE.url}${page.url.pathname}`);
 	const absoluteImage = $derived(image.startsWith('http') ? image : `${SITE.url}${image}`);
 </script>
