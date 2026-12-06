@@ -174,7 +174,7 @@
 		color: var(--color-secondary);
 		animation: text-spin 8s linear infinite reverse;
 	}
-	
+
 	@keyframes text-spin {
 		from {
 			transform: translate(-50%, -50%) rotate(0deg);

@@ -10,7 +10,8 @@
 <Seo
 	title="About Waterhouse Studios Amsterdam"
 	image="/og/about.png"
-	description="Waterhouse Studios is a music studio, artist residency, event space and online radio in Amsterdam's Houthaven — {SITE.facts.studioCountLabel} acoustically designed studios built by DJs and musicians for creators."
+	description="Waterhouse Studios is a music studio, artist residency, event space and online radio in Amsterdam's Houthaven — {SITE
+		.facts.studioCountLabel} acoustically designed studios built by DJs and musicians for creators."
 />
 <JsonLd schema={graph(breadcrumb([{ name: 'About', path: '/about' }]))} />
 
@@ -26,9 +27,9 @@
 
 		<p class="mb-6 text-xl leading-relaxed">
 			Waterhouse Studios is a launchpad built by DJs and musicians for creators in Amsterdam's
-			Houthaven. Everything we offer is tailored to the needs of music creators and the people working
-			in the music industry: {SITE.facts.studioCountLabel} acoustically designed studios, ateliers, an
-			artist residency, an event space for up to {SITE.facts.eventCapacity} people, and a weekly online
+			Houthaven. Everything we offer is tailored to the needs of music creators and the people
+			working in the music industry: {SITE.facts.studioCountLabel} acoustically designed studios, ateliers,
+			an artist residency, an event space for up to {SITE.facts.eventCapacity} people, and a weekly online
 			radio stream — all in one place.
 		</p>
 
@@ -37,8 +38,8 @@
 				<h2 class="mb-3 text-3xl">Why Waterhouse Studios?</h2>
 				<p class="mb-3">
 					What sets Waterhouse apart is the combination of world-class facilities, comprehensive
-					artist-development resources, and a vibrant community — all under one roof. We're more than
-					a studio; we're a partner in your creative journey.
+					artist-development resources, and a vibrant community — all under one roof. We're more
+					than a studio; we're a partner in your creative journey.
 				</p>
 				<ul class="ml-4 list-disc space-y-2">
 					<li>
@@ -67,14 +68,23 @@
 				<p>
 					Our studios are custom-designed by industry professionals for optimal acoustics and
 					workflow at {SITE.facts.audio}. Come and see the space — find us at {SITE.address.street},
-					{SITE.address.postalCode} {SITE.address.city}.
+					{SITE.address.postalCode}
+					{SITE.address.city}.
 				</p>
 			</section>
 		</div>
 
 		<div class="mt-10 flex flex-wrap gap-4">
-			<a href="/studios" class="midi bg-amber inline-block px-8 py-3 text-2xl text-black" style="box-shadow: 4px 4px 0 black;">Rent a studio</a>
-			<a href="/contact" class="midi bg-primary inline-block px-8 py-3 text-2xl" style="box-shadow: 4px 4px 0 black;">Get in touch</a>
+			<a
+				href="/studios"
+				class="midi bg-amber inline-block px-8 py-3 text-2xl text-black"
+				style="box-shadow: 4px 4px 0 black;">Rent a studio</a
+			>
+			<a
+				href="/contact"
+				class="midi bg-primary inline-block px-8 py-3 text-2xl"
+				style="box-shadow: 4px 4px 0 black;">Get in touch</a
+			>
 		</div>
 	</div>
 </main>

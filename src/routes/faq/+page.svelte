@@ -66,7 +66,11 @@
 		</div>
 
 		<div class="mt-10 text-center">
-			<a href="/contact" class="midi bg-amber inline-block px-8 py-3 text-2xl text-black" style="box-shadow: 4px 4px 0 black;">Still have a question?</a>
+			<a
+				href="/contact"
+				class="midi bg-amber inline-block px-8 py-3 text-2xl text-black"
+				style="box-shadow: 4px 4px 0 black;">Still have a question?</a
+			>
 		</div>
 	</div>
 </main>

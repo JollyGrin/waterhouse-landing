@@ -1,6 +1,5 @@
 <script lang="ts">
 	import IconBattery from './icon/IconBattery.svelte';
-	import IconLogo from './icon/IconLogo.svelte';
 	import IconNetwork from './icon/IconNetwork.svelte';
 	import MaskedLogoShader from './MaskedLogoShader.svelte';
 	import { shaderConfigOrganicRainbow } from './shader/shaders';

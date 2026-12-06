@@ -2,3 +2,10 @@
 package-lock.json
 pnpm-lock.yaml
 yarn.lock
+
+# Vendored agent skills (managed by skills-lock.json, updated upstream)
+.agents/
+skills-lock.json
+
+# Served verbatim to visitors/crawlers; keep byte-for-byte as authored
+static/

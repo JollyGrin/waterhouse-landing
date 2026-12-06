@@ -16,7 +16,7 @@
     background-image: ${backgroundImage};
     ${style}
   `}
-	class={`shine-border pointer-events-none absolute inset-0 size-full rounded-[inherit] will-change-[background-position] ${fullScreen ? 'sm:-left-5 sm:-right-5 sm:-top-5 sm:-bottom-5 md:left-0 md:right-0 md:top-0 md:bottom-0' : ''} ${className}`}
+	class={`shine-border pointer-events-none absolute inset-0 size-full rounded-[inherit] will-change-[background-position] ${fullScreen ? 'sm:-top-5 sm:-right-5 sm:-bottom-5 sm:-left-5 md:top-0 md:right-0 md:bottom-0 md:left-0' : ''} ${className}`}
 ></div>
 
 <style>

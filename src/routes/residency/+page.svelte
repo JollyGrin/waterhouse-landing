@@ -22,17 +22,30 @@
 	];
 
 	const support = [
-		{ title: 'Performance', body: 'Club performances, festival appearances and local events across Amsterdam.' },
-		{ title: 'Collaborations', body: 'Work with other artists, producers and creatives to expand your network and portfolio.' },
-		{ title: 'Exposure', body: 'Grow your fanbase through streaming, social media and live performances.' },
-		{ title: 'Government support', body: 'We help artists apply for subsidies to fund their projects, guiding you every step of the way.' }
+		{
+			title: 'Performance',
+			body: 'Club performances, festival appearances and local events across Amsterdam.'
+		},
+		{
+			title: 'Collaborations',
+			body: 'Work with other artists, producers and creatives to expand your network and portfolio.'
+		},
+		{
+			title: 'Exposure',
+			body: 'Grow your fanbase through streaming, social media and live performances.'
+		},
+		{
+			title: 'Government support',
+			body: 'We help artists apply for subsidies to fund their projects, guiding you every step of the way.'
+		}
 	];
 </script>
 
 <Seo
 	title="Artist Residency in Amsterdam"
 	image="/og/residency.png"
-	description="The Waterhouse Studios artist residency in Amsterdam is a launchpad for {SITE.facts.residentCount}+ resident DJs, producers and musicians — workshops, mentorship, performances, and help finding paid work."
+	description="The Waterhouse Studios artist residency in Amsterdam is a launchpad for {SITE.facts
+		.residentCount}+ resident DJs, producers and musicians — workshops, mentorship, performances, and help finding paid work."
 />
 <JsonLd schema={graph(breadcrumb([{ name: 'Residency', path: '/residency' }]))} />
 
@@ -84,7 +97,11 @@
 		<section class="border-secondary bg-secondary text-primary rounded-lg border-2 p-8 text-center">
 			<h2 class="mb-3 text-4xl">Join the residency</h2>
 			<p class="mb-6 text-xl opacity-80">Tell us about yourself and what you're building.</p>
-			<a href="/booking" class="midi bg-amber inline-block px-8 py-3 text-2xl text-black" style="box-shadow: 4px 4px 0 white;">Apply / join the waiting list</a>
+			<a
+				href="/booking"
+				class="midi bg-amber inline-block px-8 py-3 text-2xl text-black"
+				style="box-shadow: 4px 4px 0 white;">Apply / join the waiting list</a
+			>
 		</section>
 	</div>
 </main>

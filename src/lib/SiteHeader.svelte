@@ -14,10 +14,8 @@
 			{#each NAV as item (item.href)}
 				<a href={item.href} class="hover:text-amber transition-colors">{item.label}</a>
 			{/each}
-			<a
-				href={LINKS.app}
-				class="text-sm opacity-40 transition-all hover:opacity-100"
-				rel="nofollow">login</a
+			<a href={LINKS.app} class="text-sm opacity-40 transition-all hover:opacity-100" rel="nofollow"
+				>login</a
 			>
 		</div>
 	</nav>

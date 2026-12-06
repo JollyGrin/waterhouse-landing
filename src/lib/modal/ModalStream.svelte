@@ -21,8 +21,20 @@
 					title="Stream Room"
 					memo="Host live Twitch broadcasts with a full DJ rig — your audience sees the show and shapes it in real time."
 					info={[
-						['Stream Setup', 'Twitch broadcast', 'HD camera', 'Audio reactive lights', 'Live chat projector'],
-						['Audio/Visual', '2x CDJs + mixer', 'Festival speakers', 'Studio monitors', 'Broadcast mic']
+						[
+							'Stream Setup',
+							'Twitch broadcast',
+							'HD camera',
+							'Audio reactive lights',
+							'Live chat projector'
+						],
+						[
+							'Audio/Visual',
+							'2x CDJs + mixer',
+							'Festival speakers',
+							'Studio monitors',
+							'Broadcast mic'
+						]
 					]}
 				/>
 
@@ -33,7 +45,8 @@
 					<div class="flex flex-col items-center gap-2 text-center">
 						<p class="text-3xl">Included for Residents</p>
 						<p class="text-lg opacity-75">
-							All studio and atelier tenants get access to the stream room as part of their membership.
+							All studio and atelier tenants get access to the stream room as part of their
+							membership.
 						</p>
 					</div>
 

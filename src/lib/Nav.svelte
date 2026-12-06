@@ -1,7 +1,4 @@
 <script lang="ts">
-	import MaskedLogoShader from './MaskedLogoShader.svelte';
-	import { shaderConfigRainbow } from './shader/shaders';
-
 	let {
 		onOpenAbout,
 		onOpenStudio,
